@@ -2,6 +2,137 @@
 * { box-sizing: border-box; }
 html,body { height: 100%; margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #111; }
 
+/* ===================================
+   ACCESSIBILITY STYLES
+   =================================== */
+
+/* Skip to main content link - appears on keyboard focus */
+.skip-link {
+	position: absolute;
+	top: -100px;
+	left: 10px;
+	z-index: 1000;
+	background: #0a66ff;
+	color: #ffffff;
+	padding: 0.75rem 1.5rem;
+	text-decoration: none;
+	border-radius: 4px;
+	font-weight: 600;
+	transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+	top: 10px;
+	outline: 3px solid #ffffff;
+	outline-offset: 2px;
+}
+
+/* Visually hidden class - hides content visually but keeps it available to screen readers */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Enhanced focus styles for keyboard navigation */
+body.keyboard-nav *:focus {
+	outline: 3px solid #0a66ff;
+	outline-offset: 3px;
+}
+
+body.keyboard-nav a:focus,
+body.keyboard-nav button:focus {
+	outline: 3px solid #0a66ff;
+	outline-offset: 2px;
+}
+
+/* Focus styles for cards when using keyboard */
+.card:focus {
+	outline: 3px solid #0a66ff;
+	outline-offset: 4px;
+}
+
+.card.keyboard-active {
+	transform: translateY(-6px);
+	box-shadow: 0 24px 50px rgba(15,15,15,0.16);
+}
+
+/* ===================================
+   RTL (Right-to-Left) SUPPORT
+   =================================== */
+
+/* RTL layout adjustments */
+[dir="rtl"] {
+	direction: rtl;
+	text-align: right;
+}
+
+/* RTL header adjustments */
+[dir="rtl"] header.hero > div {
+	text-align: center; /* Keep hero centered in RTL */
+}
+
+/* RTL language selector positioning */
+[dir="rtl"] .language-selector {
+	right: auto;
+	left: 1.5rem;
+}
+
+/* RTL dropdown alignment */
+[dir="rtl"] .dropdown-menu {
+	text-align: right;
+}
+
+/* RTL timeline cards */
+[dir="rtl"] .timeline-inner {
+	direction: rtl;
+}
+
+/* RTL card body text alignment */
+[dir="rtl"] .card-body {
+	text-align: right;
+}
+
+/* RTL accordion text alignment */
+[dir="rtl"] .accordion-body {
+	text-align: right;
+}
+
+/* RTL footer */
+[dir="rtl"] .footer-content {
+	direction: rtl;
+}
+
+[dir="rtl"] .footer-content p {
+	text-align: right;
+}
+
+/* RTL navigation */
+[dir="rtl"] .footer-nav {
+	flex-direction: row-reverse;
+}
+
+/* Smooth transitions when switching between LTR and RTL */
+html,
+body,
+.language-selector,
+.timeline-inner,
+.card-body,
+.accordion-body,
+.footer-content {
+	transition: direction 0.3s ease, text-align 0.3s ease;
+}
+
+/* ===================================
+   ORIGINAL STYLES
+   =================================== */
+
 /* Hero / Header */
 header.hero {
 	display: flex;
@@ -12,6 +143,84 @@ header.hero {
 	/* soft diagonal gradient: blue into silver at the corner */
 	background: linear-gradient(135deg, #0a66ff 0%, #5fa0ff 40%, #cfcfcf 100%);
 	color: #ffffff;
+	position: relative; /* Allows absolute positioning of language selector */
+}
+
+/* Language Selector - positioned in top-right corner */
+.language-selector {
+	position: absolute;
+	top: 1.5rem;
+	right: 1.5rem;
+	z-index: 100; /* Keeps dropdown above other content */
+}
+
+/* Language Selector Button - sleek and minimal design */
+.btn-language {
+	background-color: rgba(255, 255, 255, 0.15);
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	color: #ffffff;
+	font-weight: 600;
+	font-size: 0.9rem;
+	padding: 0.5rem 1rem;
+	border-radius: 50px;
+	backdrop-filter: blur(10px); /* Creates frosted glass effect */
+	transition: all 220ms ease;
+}
+
+/* Language button hover effect */
+.btn-language:hover {
+	background-color: rgba(255, 255, 255, 0.25);
+	border-color: rgba(255, 255, 255, 0.5);
+	color: #ffffff;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Dropdown menu with striped design */
+.dropdown-menu-striped {
+	border-radius: 12px;
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+	padding: 0.5rem 0;
+	min-width: 180px;
+}
+
+/* Striped effect - alternating background colors for each list item */
+.dropdown-menu-striped .dropdown-item:nth-child(odd) {
+	background-color: rgba(10, 102, 255, 0.05); /* Light blue tint */
+}
+
+.dropdown-menu-striped .dropdown-item:nth-child(even) {
+	background-color: #ffffff; /* White */
+}
+
+/* Dropdown item styling */
+.dropdown-menu-striped .dropdown-item {
+	padding: 0.6rem 1.25rem;
+	font-size: 0.9rem;
+	color: #222;
+	transition: all 180ms ease;
+}
+
+/* Dropdown item hover effect */
+.dropdown-menu-striped .dropdown-item:hover {
+	background-color: #0a66ff !important; /* Override striping on hover */
+	color: #ffffff;
+	padding-left: 1.5rem; /* Subtle indent on hover */
+}
+
+/* Dropdown item focus effect for keyboard navigation */
+.dropdown-menu-striped .dropdown-item:focus {
+	background-color: #0a66ff !important;
+	color: #ffffff;
+	outline: 2px solid #ffffff;
+	outline-offset: -2px;
+}
+
+/* RTL dropdown item indent */
+[dir="rtl"] .dropdown-menu-striped .dropdown-item:hover {
+	padding-left: 1.25rem;
+	padding-right: 1.5rem;
 }
 
 header.hero > div {
@@ -44,8 +253,45 @@ header.hero p {
 	font-size: clamp(1rem, 1.9vw, 1.15rem);
 }
 
+/* Button styling - make all buttons much rounder */
+.btn {
+	border-radius: 50px !important;
+}
+
+.btn.btn-primary {
+	padding: 0.5rem 1.25rem;
+	font-weight: 500;
+	transition: all 220ms ease;
+}
+
+.btn.btn-primary:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 18px rgba(10, 102, 255, 0.2);
+}
+
+/* Enhanced focus state for buttons */
+.btn:focus-visible {
+	outline: 3px solid #0a66ff;
+	outline-offset: 3px;
+	box-shadow: 0 0 0 4px rgba(10, 102, 255, 0.2);
+}
+
+/* Ensure buttons are keyboard accessible */
+.btn-language:focus-visible,
+.btn-subscribe:focus-visible {
+	outline: 3px solid #ffffff;
+	outline-offset: 3px;
+}
+
 /* Small page-level hint */
 p { text-align: center; margin: clamp(1.5rem, 4vw, 2rem) 0; color: #222; }
+
+/* Timeline hint specific styling */
+.timeline-hint {
+	font-style: italic;
+	color: #666;
+	font-size: 0.95rem;
+}
 
 /* Basic section/card spacing so timeline doesn't butt against hero */
 section { padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 3vw, 1.5rem); }
@@ -132,7 +378,11 @@ section { padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 3vw, 1.5rem); }
 	color: #222;
 	max-width: clamp(90%, 100%, 50%);
 	margin: 0 auto;
-	transition: background-color 450ms ease;
+	transition: background-color 450ms ease, max-width 450ms ease;
+	min-height: clamp(140px, 18vw, 180px);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
 }
 
 /* Year and title headings in card body - visible by default */
@@ -157,9 +407,9 @@ section { padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 3vw, 1.5rem); }
 	font-size: clamp(0.85rem, 2.2vw, 0.95rem); 
 	font-weight: 600; 
 	opacity: 0; 
-	max-height: 0; 
+	max-height: clamp(100px, 15vw, 150px);
 	overflow: hidden; 
-	transition: opacity 450ms ease, max-height 450ms ease, color 450ms ease; 
+	transition: opacity 450ms ease, color 450ms ease; 
 }
 
 .card:hover {
@@ -176,7 +426,9 @@ section { padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 3vw, 1.5rem); }
 
 /* On hover: hide the year/title and show the description */
 .card:hover .card-body {
-	background-color: #000000;
+	background-color: #2a2a2a;
+	max-width: 100%;
+	padding: clamp(0.75rem, 2vw, 1.5rem) clamp(1rem, 3vw, 1.5rem) clamp(1rem, 3vw, 1.5rem) clamp(1rem, 3vw, 1.5rem);
 }
 .card:hover .card-body h2,
 .card:hover .card-body h3 {
@@ -186,7 +438,7 @@ section { padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 3vw, 1.5rem); }
 }
 .card:hover .card-body p {
 	opacity: 1;
-	max-height: 500px;
+	max-height: clamp(100px, 20vw, 300px);
 	color: #ffffff;
 }
 .card:hover .card-visual h2,
@@ -198,6 +450,56 @@ section { padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 3vw, 1.5rem); }
 /* Connector container between cards — hide in grid layout */
 .connector {
 	display: none;
+}
+
+/* Content cards - similar to timeline cards with grey/transparent design */
+.content-card {
+	background: rgba(200, 200, 200, 0.15);
+	border: 1px solid rgba(100, 100, 100, 0.1);
+	border-radius: 12px;
+	padding: clamp(1.25rem, 3vw, 1.75rem);
+	transition: transform 220ms ease, box-shadow 220ms ease, background-color 450ms ease;
+	cursor: pointer;
+}
+
+/* Content card hover effects - enlarge and add shadow like timeline cards */
+.content-card:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 24px 50px rgba(15, 15, 15, 0.16);
+	background: rgba(200, 200, 200, 0.25);
+}
+
+.content-card h2 {
+	margin-top: 0;
+	color: #0a66ff;
+	font-size: clamp(1.1rem, 3vw, 1.35rem);
+}
+
+.content-card p {
+	color: #222;
+	line-height: 1.6;
+	font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+/* Newsletter subscribe button - large, centered, black with thin blue text */
+.btn-subscribe {
+	display: inline-block;
+	background-color: #000000;
+	color: #0a66ff;
+	font-weight: 600;
+	font-size: clamp(1rem, 2vw, 1.2rem);
+	padding: clamp(0.75rem, 2vw, 1rem) clamp(2rem, 5vw, 3rem);
+	border: 2px solid #0a66ff;
+	border-radius: 50px;
+	text-decoration: none;
+	transition: all 220ms ease;
+	margin-top: 1.5rem;
+}
+
+.btn-subscribe:hover {
+	background-color: #0a66ff;
+	color: #000000;
+	box-shadow: 0 8px 24px rgba(10, 102, 255, 0.3);
 }
 
 /* panels cycle the four provided images for the visual area */
@@ -229,6 +531,72 @@ section { padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 3vw, 1.5rem); }
 	section { padding: clamp(2rem, 5vw, 3rem) clamp(1.5rem, 4vw, 2rem); }
 }
 
+/* Footer styling - subtle and seamless navigation */
+footer {
+	background-color: #f8f8f8;
+	border-top: 1px solid rgba(0, 0, 0, 0.05);
+	padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+	margin-top: clamp(3rem, 5vw, 4rem);
+	color: #666;
+}
+
+.footer-content {
+	max-width: 980px;
+	margin: 0 auto;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 2rem;
+	flex-wrap: wrap;
+}
+
+.footer-content p {
+	margin: 0;
+	font-size: 0.9rem;
+	text-align: left;
+}
+
+/* Footer navigation links */
+.footer-nav {
+	display: flex;
+	gap: clamp(1.5rem, 3vw, 2.5rem);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.footer-nav a {
+	color: #666;
+	text-decoration: none;
+	font-size: 0.9rem;
+	transition: color 220ms ease;
+	position: relative;
+}
+
+.footer-nav a:hover {
+	color: #0a66ff;
+}
+
+/* Footer link focus state for keyboard navigation */
+.footer-nav a:focus-visible {
+	color: #0a66ff;
+	outline: 2px solid #0a66ff;
+	outline-offset: 4px;
+	border-radius: 2px;
+}
+
+/* Footer link underline on hover for better visibility */
+.footer-nav a:hover::after,
+.footer-nav a:focus::after {
+	content: '';
+	position: absolute;
+	bottom: -2px;
+	left: 0;
+	right: 0;
+	height: 2px;
+	background-color: #0a66ff;
+}
+
 /* Mobile-first constraints for very small screens */
 @media (max-width: 480px) {
 	header.hero { min-height: 45vh; padding: clamp(1.5rem, 3vw, 2.5rem) 1rem; }
@@ -236,5 +604,184 @@ section { padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 3vw, 1.5rem); }
 	header.hero img { width: 100px; }
 	.card-body { max-width: 95%; }
 	.timeline-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+	.content-card { padding: 1rem; }
+	.footer-content { flex-direction: column; align-items: flex-start; }
+	.footer-content p, .footer-nav { text-align: left; }
+	/* Language selector adjustments for small screens */
+	.language-selector { top: 1rem; right: 1rem; }
+	.btn-language { font-size: 0.8rem; padding: 0.4rem 0.8rem; }
+	
+	/* RTL adjustments for mobile */
+	[dir="rtl"] .language-selector { right: auto; left: 1rem; }
+	[dir="rtl"] .footer-content { align-items: flex-end; }
+	[dir="rtl"] .footer-content p,
+	[dir="rtl"] .footer-nav { text-align: right; }
+	
+	/* Ensure touch targets are at least 44x44px for accessibility */
+	.btn,
+	.dropdown-item,
+	.accordion-button,
+	.footer-nav a {
+		min-height: 44px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+	
+	.footer-nav a {
+		padding: 0.5rem;
+	}
+}
+
+/* Accordion Custom Styling */
+/* Accordion item spacing and borders */
+.accordion-item {
+	border: 1px solid rgba(100, 100, 100, 0.15);
+	border-radius: 12px !important;
+	margin-bottom: 1rem;
+	overflow: hidden;
+	background: rgba(200, 200, 200, 0.1);
+	transition: all 220ms ease;
+}
+
+/* Accordion item hover effect */
+.accordion-item:hover {
+	box-shadow: 0 8px 18px rgba(15, 15, 15, 0.08);
+	transform: translateY(-2px);
+}
+
+/* Accordion button (header) styling */
+.accordion-button {
+	background-color: rgba(200, 200, 200, 0.15);
+	color: #0a66ff;
+	font-weight: 600;
+	font-size: clamp(1.1rem, 3vw, 1.35rem);
+	padding: clamp(1rem, 3vw, 1.5rem);
+	border: none;
+	transition: all 220ms ease;
+}
+
+/* Remove default focus shadow, add custom one */
+.accordion-button:focus {
+	box-shadow: none;
+	border-color: rgba(10, 102, 255, 0.3);
+}
+
+/* Enhanced focus visible for keyboard users */
+.accordion-button:focus-visible {
+	outline: 3px solid #0a66ff;
+	outline-offset: -3px;
+	box-shadow: 0 0 0 4px rgba(10, 102, 255, 0.15);
+}
+
+/* Accordion title wrapper for better control */
+.accordion-title {
+	display: inline-block;
+}
+
+/* Accordion button when expanded */
+.accordion-button:not(.collapsed) {
+	background-color: #0a66ff;
+	color: #ffffff;
+	box-shadow: none;
+}
+
+/* Accordion button icon color when expanded */
+.accordion-button:not(.collapsed)::after {
+	filter: brightness(0) invert(1); /* Makes icon white */
+}
+
+/* Accordion body (content area) styling */
+.accordion-body {
+	background-color: #ffffff;
+	padding: clamp(1.25rem, 3vw, 1.75rem);
+	color: #222;
+	line-height: 1.6;
+	font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+/* Accordion body paragraph styling */
+.accordion-body p {
+	margin-bottom: 1rem;
+	text-align: left; /* Override center alignment */
+}
+
+/* ===================================
+   REDUCED MOTION SUPPORT
+   =================================== */
+
+/* Respect user's motion preferences - important for accessibility */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+	
+	/* Disable hover transforms for reduced motion */
+	.card:hover,
+	.content-card:hover,
+	.btn:hover {
+		transform: none !important;
+	}
+}
+
+/* ===================================
+   HIGH CONTRAST MODE SUPPORT
+   =================================== */
+
+/* Enhance borders in high contrast mode */
+@media (prefers-contrast: high) {
+	.card,
+	.accordion-item,
+	.dropdown-menu {
+		border: 2px solid currentColor;
+	}
+	
+	.btn {
+		border: 2px solid currentColor;
+	}
+}
+
+/* ===================================
+   PRINT STYLES FOR ACCESSIBILITY
+   =================================== */
+
+@media print {
+	/* Hide interactive elements that don't make sense in print */
+	.language-selector,
+	.skip-link,
+	.btn,
+	.dropdown,
+	footer {
+		display: none;
+	}
+	
+	/* Show all accordion content when printing */
+	.accordion-collapse {
+		display: block !important;
+		height: auto !important;
+	}
+	
+	/* Show all card content */
+	.card-body p {
+		opacity: 1 !important;
+		max-height: none !important;
+	}
+	
+	/* Ensure good contrast for printing */
+	body {
+		background: white;
+		color: black;
+	}
+	
+	/* Add URLs after links */
+	a[href]:after {
+		content: " (" attr(href) ")";
+		font-size: 0.8em;
+	}
 }
 
